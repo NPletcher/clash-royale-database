@@ -1,5 +1,4 @@
--- Clash Royale Database | Noah Pletcher
--- Run after schema.sql and seed.sql. Edit the example username or deck ID as needed.
+
 
 -- 1. Find a player by username
 SELECT PlayerID, Username, TrophyCount
