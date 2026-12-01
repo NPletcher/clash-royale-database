@@ -14,7 +14,7 @@ I built the sample dataset in seed.sql to create 10 players, 20 cards, 20 decks,
 
 ## Noah Pletcher
 
-<!-- Replace this comment with your contribution statement and the files you worked on. -->
+I wrote queries.sql to look up players, list the cards in a deck, show battle history, count wins, and rank cards by how many decks use them. I also created a demo that inserts a player, retrieves the new record, and rolls back the insert so the demo can be repeated. I ran the queries in SQLite, captured the results in Query_Results.txt, and added the SQL walkthrough to our presentation.
 
 ## Tyler Ruoff
 
