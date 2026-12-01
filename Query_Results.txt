@@ -1,0 +1,115 @@
+﻿CLASH ROYALE DATABASE | QUERY RESULTS
+Noah Pletcher
+SQLite 3.53.4 | Fresh in-memory database
+Inputs: schema.sql and seed.sql from GitHub commit 59e1a7c.
+SQL and results below follow the order in queries.sql.
+
+1. Find a player by username
+
+SELECT PlayerID, Username, TrophyCount
+FROM Player
+WHERE Username = 'ArenaAtlas';
+PlayerID | Username   | TrophyCount
+1        | ArenaAtlas | 3200
+1 row(s) returned.
+
+
+2. List the cards in the Giant Starter deck
+
+SELECT d.DeckName, c.CardName, c.Rarity, c.ElixirCost
+FROM Deck AS d
+JOIN DeckCard AS dc ON dc.DeckID = d.DeckID
+JOIN Card AS c ON c.CardID = dc.CardID
+WHERE d.DeckID = 1
+ORDER BY c.CardName;
+DeckName      | CardName       | Rarity | ElixirCost
+Giant Starter | Archers        | Common | 3
+Giant Starter | Arrows         | Common | 3
+Giant Starter | Fireball       | Rare   | 4
+Giant Starter | Giant          | Rare   | 5
+Giant Starter | Knight         | Common | 3
+Giant Starter | Mini P.E.K.K.A | Rare   | 4
+Giant Starter | Musketeer      | Rare   | 4
+Giant Starter | Skeletons      | Common | 1
+8 row(s) returned.
+
+
+3. Show ArenaAtlas's battle history
+
+SELECT b.BattleID, b.BattleDate, opponent.Username AS Opponent,
+       CASE
+           WHEN b.WinnerPlayerID IS NULL THEN 'Draw'
+           WHEN b.WinnerPlayerID = p.PlayerID THEN 'Win'
+           ELSE 'Loss'
+       END AS Result
+FROM Player AS p
+JOIN Battle AS b ON p.PlayerID IN (b.Player1ID, b.Player2ID)
+JOIN Player AS opponent ON opponent.PlayerID = CASE
+    WHEN p.PlayerID = b.Player1ID THEN b.Player2ID
+    ELSE b.Player1ID
+END
+WHERE p.Username = 'ArenaAtlas'
+ORDER BY b.BattleDate DESC, b.BattleID DESC;
+BattleID | BattleDate | Opponent   | Result
+1        | 2026-11-30 | TowerScout | Win
+1 row(s) returned.
+
+
+4. Count wins for each player, including players with zero wins
+
+SELECT p.Username, COUNT(b.BattleID) AS Wins
+FROM Player AS p
+LEFT JOIN Battle AS b ON b.WinnerPlayerID = p.PlayerID
+GROUP BY p.PlayerID, p.Username
+ORDER BY Wins DESC, p.Username;
+Username   | Wins
+ArenaAtlas | 1
+TowerScout | 0
+2 row(s) returned.
+
+
+5. Rank cards by the number of decks that contain them
+
+SELECT c.CardName, COUNT(dc.DeckID) AS DeckCount
+FROM Card AS c
+LEFT JOIN DeckCard AS dc ON dc.CardID = c.CardID
+GROUP BY c.CardID, c.CardName
+ORDER BY DeckCount DESC, c.CardName;
+CardName       | DeckCount
+Archers        | 1
+Arrows         | 1
+Fireball       | 1
+Giant          | 1
+Knight         | 1
+Mini P.E.K.K.A | 1
+Musketeer      | 1
+Skeletons      | 1
+8 row(s) returned.
+
+
+6. Insert a demo player and retrieve the row
+
+SAVEPOINT insert_demo;
+
+INSERT INTO Player (Username, TrophyCount)
+VALUES ('DemoRoyal', 1500);
+1 row inserted.
+
+SELECT PlayerID, Username, TrophyCount
+FROM Player
+WHERE PlayerID = last_insert_rowid();
+PlayerID | Username  | TrophyCount
+3        | DemoRoyal | 1500
+1 row(s) returned.
+
+ROLLBACK TO insert_demo;
+
+RELEASE insert_demo;
+
+SELECT COUNT(*) AS DemoRowsRemaining
+FROM Player
+WHERE Username = 'DemoRoyal';
+DemoRowsRemaining
+0
+1 row(s) returned.
+
