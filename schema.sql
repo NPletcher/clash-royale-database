@@ -20,7 +20,7 @@ CREATE TABLE Card (
     CardName TEXT NOT NULL UNIQUE,
     Rarity TEXT NOT NULL,
     ElixirCost INTEGER NOT NULL
-        CHECK (typeof(ElixirCost) = 'integer' AND ElixirCost > 0)
+        CHECK (typeof(ElixirCost) = 'integer' AND ElixirCost BETWEEN 1 AND 10)
 );
 
 CREATE TABLE DeckCard (

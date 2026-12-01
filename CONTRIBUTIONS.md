@@ -18,4 +18,4 @@ I designed and implemented the five-table SQLite schema in schema.sql, including
 
 ## Tyler Ruoff
 
-<!-- Replace this comment with your contribution statement and the files you worked on. -->
+I wrote tests.sql, which contains 13 tests. These ensure that the schema enforces the rules correctly. The first set of checks adds valid data. This includes adding a new player, a new player with the default trophy count, and a rare case in which the match ends in a draw. I then made a second round of checks, which, as expected, came back as errors. This includes adding an already existing username, a player with negative trophies and a card that costs 0 elixir. I tested other constraints to make sure the tables worked correctly. In the end, I found a logical error in the schema that allowed me to create a card that is more than 10 elixir. This is not possible in the actual game. I updated schema.sql with the correct constraint, and retested it to ensure validity.
