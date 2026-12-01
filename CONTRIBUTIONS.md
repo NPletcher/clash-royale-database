@@ -10,7 +10,7 @@ I designed and implemented the five-table SQLite schema in schema.sql, including
 
 ## Jack Orendac
 
-<!-- Replace this comment with your contribution statement and the files you worked on. -->
+I built the sample dataset in seed.sql to create 10 players, 20 cards, 20 decks, and 30 battles, building off of the seed starters that Xavier had made originally. The actual game has more than 20 cards, but I wanted to keep the selection small so our data had lots of crossover between decks. Each card and deck emulates the real life game (same elixir values, rarity, and name). All new rows of data I starter beyond the starters start at 10 rather than 1 more than the starters so as to not interfere with any of the tests Tyler made. Some edge cases I considered were draws (marked as NULL), players with no wins, and a card never used.
 
 ## Noah Pletcher
 
